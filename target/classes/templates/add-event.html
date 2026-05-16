@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Event</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+    </div>
+
+    <nav class="navbar glass-nav navbar-expand-lg sticky-top shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand text-primary" th:href="@{/admin}"><i class="bi bi-shield-lock-fill me-2"></i>Admin Dashboard</a>
+            <div class="d-flex">
+                <a th:href="@{/admin}" class="btn btn-outline-secondary btn-sm me-2">Cancel</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card ultra-glass border-0">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4" th:text="${event.id == null ? 'Add New Event' : 'Edit Event'}">Add Event</h3>
+                        
+                        <form th:action="${event.id == null ? '/admin/events/add' : '/admin/events/edit/' + event.id}" th:object="${event}" method="POST">
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Event Title</label>
+                                <input type="text" class="form-control" th:field="*{title}" required>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Description</label>
+                                <textarea class="form-control" th:field="*{description}" rows="4" required></textarea>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Date</label>
+                                    <input type="date" class="form-control" th:field="*{date}" required>
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Time</label>
+                                    <input type="time" class="form-control" th:field="*{time}" required>
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('time')}" th:errors="*{time}"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Venue</label>
+                                <input type="text" class="form-control" th:field="*{venue}" required>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Department</label>
+                                    <input type="text" class="form-control" th:field="*{department}" required placeholder="e.g. Computer Science">
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Event Type</label>
+                                    <select class="form-select" th:field="*{eventType}" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Workshop">Workshop</option>
+                                        <option value="Seminar">Seminar</option>
+                                        <option value="Cultural Fest">Cultural Fest</option>
+                                        <option value="Tech Fest">Tech Fest</option>
+                                        <option value="Sports">Sports</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('eventType')}" th:errors="*{eventType}"></div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-premium px-5"><i class="bi bi-save me-1"></i> Save Event</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

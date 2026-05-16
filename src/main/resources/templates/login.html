@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex align-items-center" style="min-height: 100vh;">
+    <div class="mesh-bg">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="text-center mb-4">
+                    <a th:href="@{/}" class="text-decoration-none display-6 fw-bold text-primary"><i class="bi bi-calendar-event me-2"></i>CampusEvents</a>
+                    <p class="text-muted mt-2">Login Portal</p>
+                </div>
+                
+                <div class="card ultra-glass border-0">
+                    <div class="card-body p-5">
+                        <div th:if="${param.error}" class="alert alert-danger">
+                            Invalid username or password.
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success">
+                            You have been logged out.
+                        </div>
+                        
+                        <form th:action="@{/login}" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Email / Admin Username</label>
+                                <input type="text" name="username" class="form-control py-2" required autofocus>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Password</label>
+                                <input type="password" name="password" class="form-control py-2" required>
+                            </div>
+                            <button class="btn btn-premium w-100 mt-3" type="submit">Sign In</button>
+                        </form>
+                        <div class="text-center mt-4">
+                            <a th:href="@{/signup}" class="text-muted small text-decoration-none me-3">Don't have an account? Sign Up</a>
+                            <a th:href="@{/}" class="text-muted small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

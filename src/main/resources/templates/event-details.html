@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar glass-nav navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}"><i class="bi bi-calendar-event me-2"></i>CampusEvents</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/my-registrations}">My Registrations</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i><span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="card ultra-glass border-0 overflow-hidden">
+                    <div class="bg-primary text-white p-5 text-center" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+                        <span class="badge bg-light text-primary mb-3 px-3 py-2 rounded-pill fs-6" th:text="${event.eventType}">Type</span>
+                        <h1 class="display-5 fw-bold" th:text="${event.title}">Event Title</h1>
+                        <p class="lead mb-0"><i class="bi bi-building"></i> <span th:text="${event.department}">Dept</span></p>
+                    </div>
+                    
+                    <div class="card-body p-5">
+                        <h4 class="fw-bold mb-4">About this event</h4>
+                        <p class="text-muted" style="line-height: 1.8;" th:text="${event.description}">Description</p>
+                        
+                        <hr class="my-5">
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle p-3 me-3 text-primary">
+                                        <i class="bi bi-calendar3 fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Date</h6>
+                                        <p class="text-muted mb-0" th:text="${#temporals.format(event.date, 'MMMM dd, yyyy')}">Date</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle p-3 me-3 text-primary">
+                                        <i class="bi bi-clock fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Time</h6>
+                                        <p class="text-muted mb-0" th:text="${event.time}">Time</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle p-3 me-3 text-primary">
+                                        <i class="bi bi-geo-alt fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Location</h6>
+                                        <p class="text-muted mb-0" th:text="${event.venue}">Venue</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/register/{id}(id=${event.id})}" class="btn btn-premium btn-lg rounded-pill py-3 fw-bold shadow-sm">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container"><p class="mb-0">&copy; 2024 Smart Campus Events.</p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
